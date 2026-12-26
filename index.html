@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mohamed Dahir portfolio</title>
+<meta name="claude:search" content="Personal portfolio website of a data analyst. White page with a muted green accent, a hero with an animated pitch that tells a career story as a move from goalkeeper to forward, an About section, a tabbed Resume section with a timeline (experience, projects, skills, certifications, volunteering, awards) and a contact section. Light theme only.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: sticky bar, two-column hero with a pitch/tracking drawing, quiet About, tabbed resume with a timeline, three plain contact tiles, ink footer. */
+:root{
+  --bg:#ffffff; --ink:#14202b; --text:#556270; --accent:#2e6b5a; --accent-dark:#245647; --tint:#e9f1ee; --line:#e2e7ea; --line-strong:#c8d2d6;
+  --font:'Manrope','Segoe UI',Helvetica,Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{margin:0;padding-top:env(safe-area-inset-top,0px);background:var(--bg);color:var(--text);font-family:var(--font);font-size:16px;line-height:1.7}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+h1,h2,h3,p,ul,dl,dd{margin:0}
+ul{padding:0;list-style:none}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.inner{max-width:68rem;margin:0 auto;
+  padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.section{padding-block:5.5rem}
+.label{display:block;font-size:.8125rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:.75rem}
+h2.title{font-size:clamp(1.875rem,4.5vw,2.5rem);font-weight:800;color:var(--ink);line-height:1.15;letter-spacing:-.02em;text-wrap:balance;max-width:34rem}
+
+/* Bar */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
+.bar .inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:.75rem}
+.logo{display:flex;align-items:center;gap:.625rem;text-decoration:none;color:var(--ink);font-weight:800;white-space:nowrap}
+.logo b{display:grid;place-items:center;width:2.25rem;height:2.25rem;border-radius:.5rem;background:var(--ink);color:#fff;font-size:.875rem;letter-spacing:.02em}
+.links{display:flex;gap:.25rem;overflow-x:auto;scrollbar-width:none;min-width:0}
+.links::-webkit-scrollbar{display:none}
+.links a{color:var(--text);text-decoration:none;font-size:.9375rem;font-weight:600;padding:.4rem .875rem;border-radius:.5rem;white-space:nowrap}
+.links a:hover{color:var(--ink);background:var(--tint)}
+.links a.on{color:var(--accent);background:var(--tint)}
+@media(max-width:40rem){.logo span{display:none}.links{gap:0}.links a{font-size:.875rem;padding:.4rem .6rem}.section{padding-block:3.5rem}.hero{padding-block:2.5rem 3rem}.tabs{flex-wrap:wrap;overflow:visible}.tabs button{padding:.6rem .75rem;font-size:.875rem}}
+@media(max-width:23rem){.links a{padding:.4rem .45rem;font-size:.8125rem}.bar .inner{gap:.5rem}}
+
+/* Hero */
+.hero{padding-block:4.5rem 5rem}
+.hero .inner{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:3rem;align-items:center}
+.status{display:inline-flex;align-items:center;gap:.5rem;font-size:.875rem;font-weight:700;color:var(--accent);background:var(--tint);padding:.3rem .875rem;border-radius:999px}
+.status i{width:.5rem;height:.5rem;border-radius:50%;background:var(--accent)}
+.hero h1{font-size:clamp(2.75rem,7.5vw,5rem);font-weight:800;color:var(--ink);line-height:1.02;letter-spacing:-.035em;margin:1.25rem 0 1rem;text-wrap:balance}
+.hero .role{font-size:clamp(1.125rem,2.4vw,1.375rem);font-weight:700;color:var(--ink);margin-bottom:.75rem}
+.hero .lede{max-width:32rem;font-size:1.0625rem}
+.btns{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
+.btn{display:inline-block;font:inherit;font-weight:700;font-size:.9375rem;text-decoration:none;padding:.75rem 1.5rem;border-radius:.5rem;border:1.5px solid var(--accent);cursor:pointer;transition:background .2s,color .2s}
+.btn.solid{background:var(--accent);color:#fff}
+.btn.solid:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
+.btn.line{background:#fff;color:var(--accent)}
+.btn.line:hover{background:var(--tint)}
+.art{width:100%;height:auto;display:block}
+@media(max-width:52rem){.hero .inner{grid-template-columns:minmax(0,1fr)}.art{max-width:none}}
+
+/* Career pitch */
+.pitchwrap{min-width:0}
+.pctl{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem}
+.pctl button{font:inherit;font-size:.8125rem;font-weight:700;color:var(--accent);background:#fff;border:1.5px solid var(--line-strong);border-radius:.5rem;padding:.35rem .875rem;cursor:pointer}
+.pctl button:hover{border-color:var(--accent);background:var(--tint)}
+.art{border-radius:10px}
+.node{cursor:pointer;outline:none}
+.node .ring{fill:none;stroke:#2e6b5a;stroke-width:2;opacity:0}
+.node .dotc{fill:#fff;stroke:#2e6b5a;stroke-width:2}
+.node text{font:800 12px 'Manrope','Segoe UI',sans-serif;text-anchor:middle;fill:#2e6b5a;pointer-events:none}
+.node .lab{font:700 9.5px 'Manrope','Segoe UI',sans-serif;fill:#14202b}
+.node.done .dotc,.node.active .dotc{fill:#2e6b5a}
+.node.done text.n,.node.active text.n{fill:#fff}
+.node.gk .dotc{stroke:#14202b}
+.node.gk.done .dotc,.node.gk.active .dotc{fill:#14202b}
+.node.gk .ring{stroke:#14202b}
+.node.goal .dotc{fill:#fff;stroke-dasharray:3 3}
+.node.goal.active .dotc{fill:#e9f1ee}
+.node .core{fill:#2e6b5a}
+.node.active .ring{opacity:1}
+.node:hover .ring,.node:focus-visible .ring{opacity:.7}
+.node:focus-visible .ring{stroke-width:3}
+.ball{transition:transform .8s cubic-bezier(.4,0,.2,1);pointer-events:none}
+.bubble{pointer-events:none;transition:opacity .3s}
+.bubble rect{fill:#14202b}
+.bubble text{font:700 10px 'Manrope','Segoe UI',sans-serif;fill:#fff;text-anchor:start}
+.step{margin-top:.875rem;border:1px solid var(--line);border-radius:.75rem;padding:1rem 1.25rem;min-height:11rem}
+.stepno{font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.step h3{margin:.125rem 0 .25rem;font-size:1.25rem;font-weight:800;color:var(--ink)}
+.step p{font-size:.9375rem;margin:0}
+.step .chips{margin-top:.625rem}
+.hint{margin-top:.75rem;font-size:.8125rem;color:var(--text)}
+@keyframes aimflow{to{stroke-dashoffset:-20}}
+#aim{animation:aimflow 1s linear infinite}
+@media(prefers-reduced-motion:reduce){.ball,.bubble{transition:none}#aim{animation:none}}
+
+/* About */
+.about{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:4rem;align-items:start;margin-top:2.5rem}
+.about .lead{font-size:1.25rem;font-weight:700;color:var(--ink);margin-bottom:1rem}
+.about p+p{margin-top:1rem}
+.facts{border:1px solid var(--line);border-radius:.75rem}
+.facts div{padding:1rem 1.5rem;border-top:1px solid var(--line)}
+.facts div:first-child{border-top:0}
+.facts dt{font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.facts dd{font-weight:700;color:var(--ink)}
+@media(max-width:52rem){.about{grid-template-columns:minmax(0,1fr);gap:2.5rem}}
+
+/* Resume */
+.band{background:#f6f8f8;border-block:1px solid var(--line)}
+.tabs{display:flex;gap:.25rem;overflow-x:auto;scrollbar-width:none;margin:2.25rem 0 0;border-bottom:1px solid var(--line-strong)}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{font:inherit;font-weight:700;font-size:.9375rem;color:var(--text);background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;padding:.75rem 1.125rem;cursor:pointer;white-space:nowrap}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.panel{padding-top:2.25rem}
+.panel[hidden]{display:none}
+.timeline{position:relative;display:grid;gap:2.5rem;padding-left:2rem}
+.timeline::before{content:"";position:absolute;left:.4375rem;top:.5rem;bottom:.5rem;width:2px;background:var(--line-strong)}
+.entry{position:relative}
+.entry::before{content:"";position:absolute;left:-2rem;top:.375rem;width:1rem;height:1rem;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.entry .date{font-size:.8125rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.entry h3{font-size:1.3125rem;font-weight:800;color:var(--ink);line-height:1.3;margin-top:.125rem}
+.entry .org{font-weight:700;color:var(--text)}
+.entry ul{margin-top:.75rem;display:grid;gap:.5rem;font-size:.9688rem;max-width:46rem}
+.entry li{position:relative;padding-left:1.125rem}
+.entry li::before{content:"";position:absolute;left:0;top:.8em;width:.375rem;height:.375rem;border-radius:50%;background:var(--accent)}
+.entry p{margin-top:.5rem;font-size:.9688rem;max-width:46rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.875rem}
+.chips span{font-size:.8125rem;font-weight:700;color:var(--accent);background:var(--tint);padding:.2rem .75rem;border-radius:.375rem}
+.group+.group{margin-top:2rem}
+.group h3{font-size:1.0625rem;font-weight:800;color:var(--ink)}
+
+/* Contact */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:1rem;margin-top:2.5rem}
+.tile{border:1px solid var(--line-strong);border-radius:.75rem;padding:1.5rem;display:flex;flex-direction:column;gap:.25rem;min-width:0;background:#fff;transition:border-color .2s,box-shadow .2s}
+.tile:hover{border-color:var(--accent);box-shadow:0 6px 20px rgba(20,32,43,.07)}
+.tile .k{font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.tile .val{font-size:1rem;font-weight:700;color:var(--ink);overflow-wrap:anywhere}
+.tile a{text-decoration:none}
+.tile a:hover{text-decoration:underline}
+.copy{align-self:flex-start;margin-top:.5rem;font:inherit;font-size:.8125rem;font-weight:700;color:var(--accent);background:var(--tint);border:0;border-radius:.375rem;padding:.25rem .875rem;cursor:pointer}
+.copy:hover{background:#dbe9e4}
+
+/* Footer */
+footer{background:#101a22;color:#aab4bd;padding-block:2.5rem calc(2.5rem + env(safe-area-inset-bottom,0px))}
+footer .inner{display:flex;justify-content:space-between;align-items:center;gap:1rem 2rem;flex-wrap:wrap}
+footer strong{color:#fff;font-weight:800}
+footer nav{display:flex;gap:1.5rem;flex-wrap:wrap}
+footer a{color:#aab4bd;text-decoration:none;font-size:.9375rem}
+footer a:hover{color:#fff}
+footer small{font-size:.875rem}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="inner">
+    <a class="logo" href="#home"><b>MD</b><span>Mohamed Dahir</span></a>
+    <nav class="links" id="links" aria-label="Main">
+      <a href="#home" class="on">Home</a>
+      <a href="#about">About</a>
+      <a href="#resume">Resume</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="inner">
+    <div>
+      <span class="status"><i></i>Currently at National Highways</span>
+      <h1>Mohamed Dahir</h1>
+      <p class="role">Data Analyst</p>
+      <p class="lede">I deliver Power BI reporting and quantitative analysis at National Highways, and I lead Sports Analytics at BCU Sports.</p>
+      <div class="btns">
+        <a class="btn solid" href="#resume">View resume</a>
+        <a class="btn line" href="#contact">Get in touch</a>
+      </div>
+    </div>
+    <div class="pitchwrap" id="pitchwrap">
+      <svg class="art" id="pitch" viewBox="0 0 400 270" role="group" aria-label="A pitch telling my career as a move up the field, from goalkeeper to forward heading for goal. Each numbered player is one moment.">
+        <rect x="8" y="8" width="384" height="254" rx="10" fill="#f6f8f8" stroke="#c8d2d6" stroke-width="2"/>
+        <line x1="200" y1="8" x2="200" y2="262" stroke="#c8d2d6" stroke-width="2"/>
+        <circle cx="200" cy="135" r="38" fill="none" stroke="#c8d2d6" stroke-width="2"/>
+        <rect x="8" y="75" width="62" height="120" fill="none" stroke="#c8d2d6" stroke-width="2"/>
+        <rect x="330" y="75" width="62" height="120" fill="none" stroke="#c8d2d6" stroke-width="2"/>
+        <rect x="8" y="108" width="24" height="54" fill="none" stroke="#c8d2d6" stroke-width="2"/>
+        <rect x="368" y="108" width="24" height="54" fill="none" stroke="#c8d2d6" stroke-width="2"/>
+        <polyline id="trailAll" points="" fill="none" stroke="#9fb9b0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 7"/>
+        <polyline id="trailDone" points="" fill="none" stroke="#2e6b5a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <line id="aim" x1="0" y1="0" x2="0" y2="0" stroke="#2e6b5a" stroke-width="3" stroke-linecap="round" stroke-dasharray="3 7"/>
+        <g id="nodes"></g>
+        <g id="ball" class="ball"><circle r="6" fill="#14202b" stroke="#ffffff" stroke-width="2"/></g>
+        <g id="bubble" class="bubble"><rect rx="6" ry="6" height="22"/><text dy="15"></text></g>
+      </svg>
+      <div class="step" aria-live="polite">
+        <div class="stepno" id="stepNo">Keeper rolls it out, building from the back</div>
+        <h3 id="stepTitle"></h3>
+        <p id="stepText"></p>
+        <div class="chips" id="stepChips"></div>
+      </div>
+      <div class="pctl">
+        <button type="button" id="bPrev">Back</button>
+        <button type="button" id="bNext">Next</button>
+        <button type="button" id="bPlay" aria-pressed="true">Pause</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="inner">
+    <span class="label">About</span>
+    <h2 class="title">Reporting and analysis people can rely on.</h2>
+    <div class="about">
+      <div>
+        <p class="lead">I'm a data analyst at National Highways.</p>
+        <p>I deliver Power BI reporting and quantitative analysis, working with finance and analytics teams on data quality, modelling and governance. I take dashboards from stakeholder requirements through design to formal assurance sign-off, and I document methodology and data limitations so others can check and reuse the work.</p>
+        <p>Outside work I lead sports analytics at BCU Sports, mentor as a volunteer STEM Ambassador and build data projects of my own.</p>
+      </div>
+      <dl class="facts">
+        <div><dt>Role</dt><dd>Data Analyst</dd></div>
+        <div><dt>Organisation</dt><dd>National Highways</dd></div>
+        <div><dt>Also</dt><dd>Sports Analytics Lead, BCU Sports</dd></div>
+        <div><dt>Volunteering</dt><dd>STEM Ambassador</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="section band" id="resume">
+  <div class="inner">
+    <span class="label">Resume</span>
+    <h2 class="title">Experience, projects and skills.</h2>
+    <div class="tabs" role="tablist" aria-label="Resume sections" id="tabs">
+      <button type="button" role="tab" aria-selected="true" aria-controls="p-exp" id="t-exp">Experience</button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="p-proj" id="t-proj">Projects</button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="p-skills" id="t-skills">Skills</button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="p-cert" id="t-cert">Certifications</button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="p-vol" id="t-vol">Volunteering</button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="p-awards" id="t-awards">Awards</button>
+    </div>
+
+    <div class="panel" id="p-exp" role="tabpanel" aria-labelledby="t-exp">
+      <div class="timeline">
+        <div class="entry">
+          <div class="date">June 2026 to present</div>
+          <h3>Data Analyst</h3>
+          <div class="org">National Highways</div>
+          <ul>
+            <li>Owned delivery of a national economic appraisal dashboard in Power BI, from stakeholder requirements through design to governance assurance sign-off. It replaced a legacy system as the team's live reporting standard.</li>
+            <li>Directed data acquisition and quality resolution across finance and analytics teams.</li>
+            <li>Transformed multi-sheet data in Power Query, built table relationships and documented methodology and data limitations.</li>
+            <li>Co-presented the methodology and findings to an external audience.</li>
+            <li>Led a quantitative analysis of a core network performance KPI against multi-year spend data across regions, using SQL on Databricks, regression, lagged modelling and categorical modelling.</li>
+            <li>Running exploratory and time series analysis to identify when free-flowing traffic tips into congestion.</li>
+            <li>Coached a colleague new to analytics in Power BI and consulted on a PMO dashboard, which they delivered successfully.</li>
+            <li>Managing the Analyst Conference 2027 (150+ attendees): scope, budget, timelines, stakeholders and delivery partners.</li>
+          </ul>
+        </div>
+        <div class="entry">
+          <div class="date">April 2026 to present</div>
+          <h3>Sports Analytics Lead</h3>
+          <div class="org">BCU Sports</div>
+          <ul>
+            <li>Founded and head sports analytics at BCU, providing insights and statistics in a team of 4.</li>
+            <li>Developed a data collection framework for courtside tracking of 5 performance metrics, with reports.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="p-proj" role="tabpanel" aria-labelledby="t-proj" hidden>
+      <div class="timeline">
+        <div class="entry">
+          <div class="date">At work</div>
+          <h3>National economic appraisal dashboard</h3>
+          <p>Owned delivery from stakeholder requirements through design to formal governance assurance sign-off. It replaced a legacy reporting system as the team's live reporting standard.</p>
+          <div class="chips"><span>Power BI</span><span>Power Query</span><span>Data modelling</span></div>
+        </div>
+        <div class="entry">
+          <div class="date">At work</div>
+          <h3>Network KPI and spend analysis</h3>
+          <p>Queried national operational datasets in SQL on Databricks. Used regression, lagged and categorical modelling to find spend timing patterns by delivery plan and region, laying groundwork for forecasting.</p>
+          <div class="chips"><span>SQL</span><span>Databricks</span><span>Regression</span></div>
+        </div>
+        <div class="entry">
+          <div class="date">At work</div>
+          <h3>When free-flowing traffic tips into congestion</h3>
+          <p>Exploratory and time series analysis of traffic data to identify the point where free-flowing traffic tips into congestion.</p>
+          <div class="chips"><span>Time series</span><span>Python</span></div>
+        </div>
+        <div class="entry">
+          <div class="date">Personal</div>
+          <h3>Stock market sentiment analysis dashboard</h3>
+          <p>An automated sentiment system tracking 10+ FTSE 100 stocks from financial news and social media. It processed 100,000+ text records and shows sentiment trends against 30-day price correlations in Power BI.</p>
+          <div class="chips"><span>Python</span><span>SQL</span><span>Power BI</span><span>NLP</span><span>yfinance API</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="p-skills" role="tabpanel" aria-labelledby="t-skills" hidden>
+      <div class="group"><h3>Languages and libraries</h3><div class="chips"><span>Python</span><span>SQL</span><span>Pandas</span><span>NumPy</span><span>Scikit-learn</span><span>Matplotlib</span></div></div>
+      <div class="group"><h3>Reporting and BI</h3><div class="chips"><span>Power BI</span><span>Power Query</span><span>Data modelling</span><span>Excel</span></div></div>
+      <div class="group"><h3>Platforms</h3><div class="chips"><span>Databricks</span><span>DaaS</span><span>Power Automate</span></div></div>
+      <div class="group"><h3>Analysis</h3><div class="chips"><span>Regression</span><span>Time series</span><span>Lagged modelling</span><span>NLP</span></div></div>
+    </div>
+
+    <div class="panel" id="p-cert" role="tabpanel" aria-labelledby="t-cert" hidden>
+      <div class="timeline">
+        <div class="entry"><div class="date">IBM SkillsBuild</div><h3>Machine Learning for Data Science Projects</h3></div>
+        <div class="entry"><div class="date">Microsoft</div><h3>Microsoft Power Automate certificate</h3></div>
+      </div>
+    </div>
+
+    <div class="panel" id="p-vol" role="tabpanel" aria-labelledby="t-vol" hidden>
+      <div class="timeline">
+        <div class="entry">
+          <div class="date">September 2026 to present</div>
+          <h3>STEM Ambassador</h3>
+          <div class="org">STEM Learning</div>
+          <ul><li>Promoting computing, data and AI careers to young people through speaker sessions, mentoring and role model engagement.</li></ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="p-awards" role="tabpanel" aria-labelledby="t-awards" hidden>
+      <div class="timeline">
+        <div class="entry">
+          <div class="date">February 2026</div>
+          <h3>1st place, UKFin+ Hackathon</h3>
+          <div class="org">UKFinnovator</div>
+          <p>Won first place for two bounties, building a decentralised algorithm marketplace and a wellness scheduler for Bettr, a social network built on Solana.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="inner">
+    <span class="label">Contact</span>
+    <h2 class="title">Get in touch.</h2>
+    <div class="tiles">
+      <div class="tile">
+        <span class="k">Email</span>
+        <span class="val" id="email">moadahir@outlook.com</span>
+        <button class="copy" type="button" id="copyEmail">Copy</button>
+      </div>
+      <div class="tile">
+        <span class="k">LinkedIn</span>
+        <a class="val" href="https://www.linkedin.com/in/m-a-dahir" target="_blank" rel="noopener">linkedin.com/in/m-a-dahir</a>
+      </div>
+      <div class="tile">
+        <span class="k">GitHub</span>
+        <a class="val" href="https://github.com/moadahir" target="_blank" rel="noopener">github.com/moadahir</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="inner">
+    <strong>Mohamed Dahir</strong>
+    <nav aria-label="Footer">
+      <a href="#home">Home</a><a href="#about">About</a><a href="#resume">Resume</a><a href="#contact">Contact</a>
+    </nav>
+    <small>© 2026 Mohamed Dahir</small>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Career pitch
+  (function(){
+    var svg=document.getElementById('pitch');if(!svg)return;
+    var NS='http://www.w3.org/2000/svg';
+    var steps=[
+      {x:34,y:135,l:'Degree',b:'Education · BSc Computer Science with AI',k:'Education',t:'BSc Computer Science with Artificial Intelligence',d:'Birmingham City University, covering data structures and algorithms, artificial intelligence and machine learning, backend development and database engineering, machine learning operations and data management, and software design.',c:['Python','Machine learning','Algorithms','Databases','MLOps'],r:'gk'},
+      {x:92,y:198,l:'Hackathon',b:'Feb 2026 · 1st place, UKFin+ Hackathon',k:'February 2026',t:'1st place, UKFin+ Hackathon',d:'Won first place for two bounties, building a decentralised algorithm marketplace and a wellness scheduler for Bettr, a social network built on Solana. Built and shipped as a team.',c:['Solana','Decentralised apps','Algorithm design','Rapid prototyping','Collaboration']},
+      {x:150,y:92,ly:-24,l:'BCU Sports',b:'Apr 2026 · Founded sports analytics',k:'April 2026',t:'Founded sports analytics at BCU Sports',d:'Founded and head sports analytics in a team of 4, with a data collection framework for courtside tracking of 5 performance metrics.',c:['Data collection framework','Performance metrics','Statistics','Reporting','Leadership','Communication']},
+      {x:212,y:172,l:'Highways',b:'Jun 2026 · Data Analyst, National Highways',k:'June 2026',t:'Data Analyst at National Highways',d:'Working with dashboards, transforming and modelling data, and querying national datasets with SQL on Databricks, alongside finance and analytics stakeholders.',c:['Power BI','Power Query','SQL','Databricks','Python','Pandas','NumPy','Scikit-learn','Stakeholder management']},
+      {x:272,y:100,l:'STEM',b:'Sep 2026 · STEM Ambassador',k:'September 2026',t:'STEM Ambassador',d:'Volunteering with STEM Learning to promote computing, data and AI careers to young people through speaker sessions and mentoring.',c:['Mentoring','Speaking']},
+      {x:322,y:160,l:'Me, now',b:'Now · leading the analysis',k:'Now',t:'Leading the analysis',d:'Leading a quantitative analysis of a core network KPI against spend data across regions, managing the Analyst Conference 2027 for 150+ attendees, and taking the traffic tipping point work into a second, academic research phase.',c:['Regression','Time series','Academic research','Project management']},
+      {x:376,y:135,l:'Seeking',b:'Seeking · data science and machine learning',k:'Next role',t:'Roles I\u2019m seeking',d:'My next role is in data science and machine learning, alongside continuing to expand analytics at BCU Sports.',c:['Data science','Machine learning','BCU Sports analytics'],r:'goal'}
+    ];
+    var plays=['Keeper rolls it out, building from the back','Full-back takes it, looking forward','Played up the line to the wide man','Back inside to midfield, switching play','Slipped wide, the winger is away','Cut back to the striker, space to shoot','He shoots, heading for goal'];
+    var last=steps.length-1,fwd=last-1;
+    var idx=0,timer=null,hover=false,userPaused=false;
+    var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduce)userPaused=true;
+    var wrap=document.getElementById('pitchwrap'),nodesG=document.getElementById('nodes'),all=document.getElementById('trailAll'),done=document.getElementById('trailDone'),aim=document.getElementById('aim'),ball=document.getElementById('ball');
+    var bub=document.getElementById('bubble'),bRect=bub.querySelector('rect'),bText=bub.querySelector('text');
+    var stepNo=document.getElementById('stepNo'),stepTitle=document.getElementById('stepTitle'),stepText=document.getElementById('stepText'),stepChips=document.getElementById('stepChips'),bPlay=document.getElementById('bPlay');
+    function mk(tag,attrs,txt){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(txt!=null)e.textContent=txt;return e}
+    function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+    var els=steps.map(function(n,i){
+      var g=mk('g',{'class':'node'+(n.r?' '+n.r:''),tabindex:'0',role:'button','aria-label':(i+1)+', '+plays[i]+': '+n.t,transform:'translate('+n.x+' '+n.y+')'});
+      g.appendChild(mk('circle',{'class':'ring',r:i===fwd?'22':'19'}));
+      g.appendChild(mk('circle',{'class':'dotc',r:i===fwd?'15':'13'}));
+      if(n.r==='goal')g.appendChild(mk('circle',{'class':'core',r:'5'}));
+      else g.appendChild(mk('text',{'class':'n',dy:'.35em'},String(i+1)));
+      g.appendChild(mk('text',{'class':'lab',y:String(n.ly!=null?n.ly:(i===last?28:31))},n.l));
+      g.addEventListener('mouseenter',function(){go(i)});
+      g.addEventListener('click',function(){go(i)});
+      g.addEventListener('keydown',function(e){
+        if(e.key==='Enter'||e.key===' '){e.preventDefault();go(i)}
+        else if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();var j=clamp(i+(e.key==='ArrowRight'?1:-1),0,last);go(j);els[j].focus()}
+      });
+      nodesG.appendChild(g);return g;
+    });
+    all.setAttribute('points',steps.slice(0,fwd+1).map(function(n){return n.x+','+n.y}).join(' '));
+    function status(){
+      var base=plays[idx];
+      stepNo.textContent=base+((hover||userPaused)?' · paused':'');
+    }
+    function go(i){
+      var n=steps[i];idx=i;
+      els.forEach(function(g,k){g.setAttribute('class','node'+(steps[k].r?' '+steps[k].r:'')+(k<i?' done':'')+(k===i?' active':''))});
+      var upto=Math.min(i,fwd);
+      done.setAttribute('points',steps.slice(0,upto+1).map(function(m){return m.x+','+m.y}).join(' '));
+      if(i===last){aim.setAttribute('x1',steps[fwd].x);aim.setAttribute('y1',steps[fwd].y);aim.setAttribute('x2',n.x);aim.setAttribute('y2',n.y);aim.setAttribute('visibility','visible')}
+      else aim.setAttribute('visibility','hidden');
+      var bx=steps[Math.min(i,fwd)];
+      ball.style.transform='translate('+(bx.x+(i===last?20:15))+'px,'+(bx.y-(i===last?8:15))+'px)';
+      stepTitle.textContent=n.t;stepText.textContent=n.d;
+      while(stepChips.firstChild)stepChips.removeChild(stepChips.firstChild);
+      n.c.forEach(function(c){var sp=document.createElement('span');sp.textContent=c;stepChips.appendChild(sp)});
+      bText.textContent=n.b;
+      var w=bText.getComputedTextLength?bText.getComputedTextLength():n.b.length*5.6;
+      var bw=w+16,x=clamp(n.x-bw/2,14,386-bw),y=n.y>=150?n.y+44:n.y-48;if(y<14)y=n.y+44;
+      bRect.setAttribute('width',bw);bRect.setAttribute('x',x);bRect.setAttribute('y',y);
+      bText.setAttribute('x',x+8);bText.setAttribute('y',y);
+      status();schedule();
+    }
+    function schedule(){
+      if(timer){clearTimeout(timer);timer=null}
+      if(hover||userPaused)return;
+      timer=setTimeout(function(){go(idx>=last?0:idx+1)},idx===last?5200:3800);
+    }
+    function setPaused(v){
+      userPaused=v;bPlay.setAttribute('aria-pressed',v?'false':'true');bPlay.textContent=v?'Play':'Pause';status();schedule();
+    }
+    wrap.addEventListener('mouseenter',function(){hover=true;status();schedule()});
+    wrap.addEventListener('mouseleave',function(){hover=false;status();schedule()});
+    wrap.addEventListener('focusin',function(){hover=true;status();schedule()});
+    wrap.addEventListener('focusout',function(){hover=false;status();schedule()});
+    document.getElementById('bPrev').addEventListener('click',function(){go(idx<=0?last:idx-1)});
+    document.getElementById('bNext').addEventListener('click',function(){go(idx>=last?0:idx+1)});
+    bPlay.addEventListener('click',function(){setPaused(!userPaused)});
+    setPaused(userPaused);
+    go(0);
+  })();
+
+  // Resume tabs
+  var tabs=[].slice.call(document.querySelectorAll('#tabs [role="tab"]'));
+  function show(t){
+    tabs.forEach(function(b){
+      var on=b===t;b.setAttribute('aria-selected',on?'true':'false');
+      document.getElementById(b.getAttribute('aria-controls')).hidden=!on;
+    });
+  }
+  tabs.forEach(function(b){b.addEventListener('click',function(){show(b)})});
+
+  // Copy email with a selection fallback
+  var cb=document.getElementById('copyEmail'),em=document.getElementById('email');
+  cb.addEventListener('click',function(){
+    function done(){cb.textContent='Copied';setTimeout(function(){cb.textContent='Copy'},1800)}
+    function fallback(){try{var rg=document.createRange();rg.selectNodeContents(em);var s=window.getSelection();s.removeAllRanges();s.addRange(rg);cb.textContent='Press Ctrl+C'}catch(e){}}
+    try{
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(em.textContent.trim()).then(done,fallback)}
+      else{fallback()}
+    }catch(e){fallback()}
+  });
+
+  // Highlight the nav link for the section in view
+  var links=document.querySelectorAll('#links a');
+  var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
+  var ids=Object.keys(map);
+  function update(){
+    var y=window.scrollY+140,cur=ids[0];
+    ids.forEach(function(id){var e=document.getElementById(id);if(e&&e.offsetTop<=y)cur=id});
+    if(window.innerHeight+window.scrollY>=document.body.scrollHeight-4)cur=ids[ids.length-1];
+    links.forEach(function(a){a.classList.toggle('on',a===map[cur])});
+  }
+  window.addEventListener('scroll',update,{passive:true});
+  window.addEventListener('resize',update);
+  update();
+})();
+</script>
+</body>
+</html>
